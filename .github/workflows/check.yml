@@ -1,0 +1,40 @@
+name: Source checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check Git contents
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+          tracked = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")) - {""}
+          private = {line.split("  ", 1)[1] for line in Path("assets.sha256").read_text().splitlines()}
+          leaked = tracked & private
+          leaked.update(subprocess.check_output(["git", "ls-files", "-ci", "--exclude-standard"]).decode().splitlines())
+          if leaked:
+              raise SystemExit(f"Local-only files in Git: {sorted(leaked)}")
+          PY
+      - name: Check source and scripts
+        run: |
+          python -m pip install PyYAML==6.0.3 ruff==0.17.8
+          bash -n reproduce.sh
+          bash -n scripts/pretrain.sh
+          python -m compileall -q src scripts tests deploy
+          ruff check src scripts tests
+      - name: Test metadata, packaging and navigation
+        run: ./reproduce.sh test

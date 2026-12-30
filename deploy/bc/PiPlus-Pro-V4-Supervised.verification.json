@@ -1,0 +1,16 @@
+{
+  "scene": "original",
+  "mujoco": "4.2.0",
+  "success_s": 18.06,
+  "duration_s": 23.0,
+  "end_distance_m": 0.04808727512872862,
+  "min_box_gap_m": 0.10899564806283447,
+  "min_support_margin_m": 0.12338763461850144,
+  "steps": 1150,
+  "images_processed": 575,
+  "max_feature_error": 3.874301910400391e-06,
+  "max_target_error_rad": 2.384185791015625e-06,
+  "identical_reset": true,
+  "archive_sha256": "79474343a9cb16c48f0a3b8fdba6f730de491dd057c1d381d73d5db1f04d5396",
+  "checkpoint_sha256": "1ee075fcd04c796ccf6a1d7b4dfa7f1817c2c3fe5c318f8e583412eceed1945b"
+}

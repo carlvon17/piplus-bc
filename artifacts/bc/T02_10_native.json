@@ -1,0 +1,55 @@
+{
+  "mujoco": "4.2.0",
+  "fps": 50,
+  "resolution": [
+    144,
+    108
+  ],
+  "fov_y_deg": 55.0,
+  "center": [
+    36,
+    27,
+    108,
+    81
+  ],
+  "full_render": true,
+  "culling_pad_m": 0.001,
+  "totals": {
+    "motions": 1,
+    "motions_with_arms": 0,
+    "frames": 856,
+    "rendered_frames": 856,
+    "arm_frames": 0,
+    "center_frames": 0,
+    "center_fully_covered_frames": 0,
+    "arm_over_half_frames": 0,
+    "arm_pixels": 0,
+    "center_pixels": 0,
+    "max_arm_pixels": 0,
+    "max_center_pixels": 0,
+    "arm_max_pct": 0.0,
+    "center_max_pct": 0.0,
+    "culled_frames": 0
+  },
+  "clips": [
+    {
+      "path": "T02_10.npz",
+      "sha256": "04644028dc94180cc147b1b651062f115cce45dfe0fe1b63ec223efd78cb3d6e",
+      "boxes": 3,
+      "frames": 856,
+      "rendered_frames": 856,
+      "arm_frames": 0,
+      "center_frames": 0,
+      "center_fully_covered_frames": 0,
+      "arm_over_half_frames": 0,
+      "arm_pixels": 0,
+      "center_pixels": 0,
+      "max_arm_pixels": 0,
+      "max_center_pixels": 0,
+      "arm_max_pct": 0.0,
+      "center_max_pct": 0.0,
+      "worst_limb": null,
+      "arm_worst_s": null
+    }
+  ]
+}

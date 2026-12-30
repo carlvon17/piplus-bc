@@ -1,0 +1,14 @@
+* text=auto eol=lf
+# Keep frozen metadata, simulation inputs and project files byte-identical.
+data/** -text
+deploy/*/*.botlab/** -text
+deploy/v2/validation/** -text
+artifacts/** -text
+third_party/** -text linguist-vendored
+*.npz binary
+*.zip binary
+*.onnx binary
+*.pt binary
+*.png binary
+*.stl binary
+*.STL binary

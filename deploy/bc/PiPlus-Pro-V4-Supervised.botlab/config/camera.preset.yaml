@@ -1,0 +1,36 @@
+kind: sensor
+label: 头部 RGB-D
+outputMode: rgbd
+targetKind: body
+target: camera_link
+rayAlignment: body
+cameraOffsetFrame: body
+cameraOffset:
+- 0.02256
+- 0.0
+- 0.0
+cameraRotationMode: xyaxes
+cameraXyaxes:
+- 0.009617669179946737
+- -0.9999047803235638
+- -0.009895995434051053
+- 0.04153247463792798
+- -0.009488468738656837
+- 0.999092099113713
+width: 144
+height: 108
+fov: 55.0
+near: 0.004
+far: 40
+depthScale: 3.0
+depthBackend: render
+readbackMode: sync
+depthReadbackFormat: linear-float32
+strictReadbackIntervalMs: 0
+realtimeReadbackIntervalMs: 0
+raycastGeomGroups:
+- 0
+- 1
+- 2
+- 4
+- 5

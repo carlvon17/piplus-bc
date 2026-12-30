@@ -1,0 +1,56 @@
+_label: {en: Navigation, zh: 视觉导航}
+candidates: auto
+tiles:
+  - metric:mode
+  - metric:offset
+  - metric:visible
+  - metric:gap
+  - metric:clear
+  - metric:raised
+  - metric:valid
+  - metric:shift
+  - metric:yaw_error
+  - metric:vx
+  - metric:turn
+  - runtime:realtimeFactor
+metrics:
+  mode:
+    label: {zh: 模式 0巡线 1对正 2避障 3恢复, en: Mode}
+    digits: 0
+  offset:
+    label: {zh: 巡线预瞄横偏, en: Preview offset}
+    digits: 1
+    unit: cm
+  visible:
+    label: {zh: 发现障碍, en: Obstacle in sight}
+    digits: 0
+  gap:
+    label: {zh: 前方箱距, en: Forward range}
+    digits: 2
+    unit: m
+  clear:
+    label: {zh: 连续未见箱体, en: Clear time}
+    digits: 2
+    unit: s
+  vx:
+    label: {zh: AMP 前进指令, en: AMP drive}
+    digits: 2
+    unit: m/s
+  turn:
+    label: {zh: AMP 转向指令, en: AMP yaw}
+    digits: 2
+    unit: rad/s
+  raised:
+    label: {zh: 前方凸起像素, en: Raised pixels ahead}
+    digits: 0
+  valid:
+    label: {zh: 深度有效, en: Depth valid}
+    digits: 0
+  shift:
+    label: {zh: 对正横向误差, en: Lateral error}
+    digits: 1
+    unit: cm
+  yaw_error:
+    label: {zh: 对正航向误差, en: Heading error}
+    digits: 1
+    unit: deg

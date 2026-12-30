@@ -1,0 +1,27 @@
+{
+  "run": "runs/v4_base/261228/init",
+  "table": "runs/v4_base/train_feedback.npz",
+  "init": null,
+  "lr": 0.00025,
+  "noise": 0.025,
+  "n": 768,
+  "length": 924,
+  "dt": 0.005,
+  "seed": 261228,
+  "max_lag": 0,
+  "mix": [
+    0.35,
+    0.4,
+    0.1,
+    0.15
+  ],
+  "batch": 1024,
+  "ema": 0.03,
+  "weight": 1.0,
+  "steps": 5000,
+  "log": 250,
+  "eval": 1000,
+  "refresh": 2000,
+  "blend": 0.0,
+  "max_blend": 0.65
+}

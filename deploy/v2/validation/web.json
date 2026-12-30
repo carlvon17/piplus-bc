@@ -1,0 +1,105 @@
+{
+  "v2-cold": {
+    "first_box_contact_s": null,
+    "first_both_feet_out_s": null,
+    "first_fall_s": null,
+    "min_box_gap_m": 0.100281,
+    "min_box_gap_s": 50.76,
+    "min_support_margin_m": 0.120044,
+    "min_support_margin_s": 49.16,
+    "max_tilt_deg": 8.821,
+    "sampled_poses": 4100,
+    "sample_period_s": 0.02,
+    "duration_s": 82.0,
+    "start": "01",
+    "box_color": "original",
+    "end_xy_m": [
+      3.4001,
+      -1.594
+    ],
+    "ordered_gates_s": [
+      15.14,
+      25.16,
+      35.24,
+      58.74,
+      67.78
+    ],
+    "closest_return_s": 73.52,
+    "closest_return_m": 0.09862
+  },
+  "v2-gray": {
+    "first_box_contact_s": null,
+    "first_both_feet_out_s": null,
+    "first_fall_s": null,
+    "min_box_gap_m": 0.097169,
+    "min_box_gap_s": 12.52,
+    "min_support_margin_m": 0.113394,
+    "min_support_margin_s": 20.6,
+    "max_tilt_deg": 8.549,
+    "sampled_poses": 1980,
+    "sample_period_s": 0.02,
+    "duration_s": 39.6,
+    "start": "bend exit",
+    "box_color": "gray",
+    "end_xy_m": [
+      2.1416,
+      -1.2457
+    ]
+  },
+  "v2-replay": {
+    "first_box_contact_s": null,
+    "first_both_feet_out_s": null,
+    "first_fall_s": null,
+    "min_box_gap_m": 0.100594,
+    "min_box_gap_s": 50.76,
+    "min_support_margin_m": 0.120373,
+    "min_support_margin_s": 49.16,
+    "max_tilt_deg": 8.825,
+    "sampled_poses": 4100,
+    "sample_period_s": 0.02,
+    "duration_s": 82.0,
+    "start": "01",
+    "box_color": "original",
+    "end_xy_m": [
+      3.4087,
+      -1.6083
+    ],
+    "ordered_gates_s": [
+      15.14,
+      25.16,
+      35.24,
+      58.74,
+      67.78
+    ],
+    "closest_return_s": 73.54,
+    "closest_return_m": 0.09984
+  },
+  "v2-reset": {
+    "first_box_contact_s": null,
+    "first_both_feet_out_s": null,
+    "first_fall_s": null,
+    "min_box_gap_m": 0.100436,
+    "min_box_gap_s": 50.76,
+    "min_support_margin_m": 0.120201,
+    "min_support_margin_s": 49.14,
+    "max_tilt_deg": 8.84,
+    "sampled_poses": 4100,
+    "sample_period_s": 0.02,
+    "duration_s": 82.0,
+    "start": "01",
+    "box_color": "original",
+    "end_xy_m": [
+      3.3809,
+      -1.5874
+    ],
+    "ordered_gates_s": [
+      15.14,
+      25.16,
+      35.24,
+      58.74,
+      67.76
+    ],
+    "closest_return_s": 73.52,
+    "closest_return_m": 0.10006
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "mujoco": "4.2.0",
+  "completed": true,
+  "steps": 4100,
+  "duration_s": 82.0,
+  "start_xy_m": [
+    0.55,
+    -1.25
+  ],
+  "end_xy_m": [
+    6.45633,
+    -1.6773
+  ],
+  "end_distance_m": 5.92177,
+  "closest_return_m": 0.01697,
+  "closest_return_s": 63.34,
+  "gate_times_s": [
+    15.3,
+    25.48,
+    35.68,
+    49.44,
+    56.3
+  ],
+  "lap_within_15cm": true,
+  "resumed_tracking": false,
+  "expected_mode_sequence": [
+    0
+  ],
+  "clean_lap": true,
+  "transitions": [
+    {
+      "mode": 0,
+      "t_s": 0.0,
+      "xy_m": [
+        0.55,
+        -1.25
+      ],
+      "visible": false,
+      "clear_s": 0.04
+    }
+  ],
+  "physics_steps": 82000,
+  "first_box_contact_s": null,
+  "first_both_feet_out_s": null,
+  "first_fall_s": null,
+  "min_box_gap_m": 5.683741,
+  "min_box_gap_s": 37.218,
+  "min_support_margin_m": 0.201866,
+  "min_support_margin_s": 0.552,
+  "max_tilt_deg": 4.978,
+  "identical_first_step_after_reset": true,
+  "scene_override": "boxes moved off the track to y=8 m",
+  "archive_sha256": "d05a1796040af465cd89382b20fe3a16e5ecf72d9aa8d7c65b214ea128caef84"
+}

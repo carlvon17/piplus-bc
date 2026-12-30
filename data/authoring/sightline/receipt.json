@@ -1,0 +1,38 @@
+{
+  "options": {
+    "out": "sightline",
+    "yaw": 31.0,
+    "n": 9,
+    "height": 2.95,
+    "pitch": -0.25,
+    "elbow": -0.47,
+    "duration": 1.04,
+    "scan": true
+  },
+  "ok": true,
+  "status": "Solve_Succeeded",
+  "seconds": 3.3239200839889236,
+  "telemetry": {
+    "n_bodies": 1,
+    "n_phases": 1,
+    "n_contacts": 1,
+    "n_clearances": 2,
+    "n_goals": 5,
+    "n_custom_constraints": 0,
+    "nx": 2598
+  },
+  "margin_mm": 16.60238380040364,
+  "pass_margin_mm": 0.0004527594444211566,
+  "end_arms": [
+    -0.3441500484037638,
+    -2.805598840114987,
+    0.00016760870428928208,
+    -0.47863678018525996,
+    -0.4109444517376848,
+    2.8080978241326378,
+    -0.0001819085442665137,
+    -0.47884970264547805
+  ],
+  "max_effort_nodes": 0.10329407505614183,
+  "max_speed": 3.2726306521250375
+}

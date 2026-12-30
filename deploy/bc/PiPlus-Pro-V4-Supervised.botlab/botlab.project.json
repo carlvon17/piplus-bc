@@ -1,0 +1,303 @@
+{
+  "format": "botlab-project",
+  "version": 1,
+  "files": [
+    "README.md",
+    "botlab.identity.json",
+    "config/camera.preset.yaml",
+    "config/metrics.yaml",
+    "config/robot.preset.yaml",
+    "config/runtime.yaml",
+    "config/watch.yaml",
+    "controller.py",
+    "licenses/Pi-Plus-Pro.txt",
+    "licenses/SuperVisualMimic-NOTICE.txt",
+    "licenses/SuperVisualMimic.txt",
+    "licenses/Tiangong-LoNG.txt",
+    "main.py"
+  ],
+  "assets": [
+    {
+      "resourceId": "Pi Plus Pro",
+      "source": "assets/robot/scene.xml",
+      "path": "assets/robot/scene.xml",
+      "name": "scene.xml",
+      "mimeType": "application/xml",
+      "role": "robot"
+    },
+    {
+      "resourceId": "\u9ad8\u5ea6\u56fe\u4e0e\u767d\u7ebf",
+      "source": "assets/models/rgbd.onnx",
+      "path": "assets/models/rgbd.onnx",
+      "name": "rgbd.onnx",
+      "mimeType": "application/octet-stream",
+      "role": "model"
+    },
+    {
+      "resourceId": "V4 \u76d1\u7763\u7b56\u7565",
+      "source": "assets/models/supervised.onnx",
+      "path": "assets/models/supervised.onnx",
+      "name": "supervised.onnx",
+      "mimeType": "application/octet-stream",
+      "role": "model"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-carpet.png",
+      "source": "assets/robot/carpet.png",
+      "path": "assets/robot/carpet.png",
+      "name": "carpet.png",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-base_link.STL",
+      "source": "assets/robot/meshes/base_link.STL",
+      "path": "assets/robot/meshes/base_link.STL",
+      "name": "base_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-camera_link.STL",
+      "source": "assets/robot/meshes/camera_link.STL",
+      "path": "assets/robot/meshes/camera_link.STL",
+      "name": "camera_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-head_pitch_link.STL",
+      "source": "assets/robot/meshes/head_pitch_link.STL",
+      "path": "assets/robot/meshes/head_pitch_link.STL",
+      "name": "head_pitch_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-head_yaw_link.STL",
+      "source": "assets/robot/meshes/head_yaw_link.STL",
+      "path": "assets/robot/meshes/head_yaw_link.STL",
+      "name": "head_yaw_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_ankle_pitch_link.STL",
+      "source": "assets/robot/meshes/l_ankle_pitch_link.STL",
+      "path": "assets/robot/meshes/l_ankle_pitch_link.STL",
+      "name": "l_ankle_pitch_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_ankle_roll_link.STL",
+      "source": "assets/robot/meshes/l_ankle_roll_link.STL",
+      "path": "assets/robot/meshes/l_ankle_roll_link.STL",
+      "name": "l_ankle_roll_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_calf_link.STL",
+      "source": "assets/robot/meshes/l_calf_link.STL",
+      "path": "assets/robot/meshes/l_calf_link.STL",
+      "name": "l_calf_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_elbow_link.STL",
+      "source": "assets/robot/meshes/l_elbow_link.STL",
+      "path": "assets/robot/meshes/l_elbow_link.STL",
+      "name": "l_elbow_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_hip_pitch_link.STL",
+      "source": "assets/robot/meshes/l_hip_pitch_link.STL",
+      "path": "assets/robot/meshes/l_hip_pitch_link.STL",
+      "name": "l_hip_pitch_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_hip_roll_link.STL",
+      "source": "assets/robot/meshes/l_hip_roll_link.STL",
+      "path": "assets/robot/meshes/l_hip_roll_link.STL",
+      "name": "l_hip_roll_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_shoulder_pitch_link.STL",
+      "source": "assets/robot/meshes/l_shoulder_pitch_link.STL",
+      "path": "assets/robot/meshes/l_shoulder_pitch_link.STL",
+      "name": "l_shoulder_pitch_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_shoulder_roll_link.STL",
+      "source": "assets/robot/meshes/l_shoulder_roll_link.STL",
+      "path": "assets/robot/meshes/l_shoulder_roll_link.STL",
+      "name": "l_shoulder_roll_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_thigh_link.STL",
+      "source": "assets/robot/meshes/l_thigh_link.STL",
+      "path": "assets/robot/meshes/l_thigh_link.STL",
+      "name": "l_thigh_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_upper_arm_link.STL",
+      "source": "assets/robot/meshes/l_upper_arm_link.STL",
+      "path": "assets/robot/meshes/l_upper_arm_link.STL",
+      "name": "l_upper_arm_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-l_wrist_link.STL",
+      "source": "assets/robot/meshes/l_wrist_link.STL",
+      "path": "assets/robot/meshes/l_wrist_link.STL",
+      "name": "l_wrist_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_ankle_pitch_link.STL",
+      "source": "assets/robot/meshes/r_ankle_pitch_link.STL",
+      "path": "assets/robot/meshes/r_ankle_pitch_link.STL",
+      "name": "r_ankle_pitch_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_ankle_roll_link.STL",
+      "source": "assets/robot/meshes/r_ankle_roll_link.STL",
+      "path": "assets/robot/meshes/r_ankle_roll_link.STL",
+      "name": "r_ankle_roll_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_calf_link.STL",
+      "source": "assets/robot/meshes/r_calf_link.STL",
+      "path": "assets/robot/meshes/r_calf_link.STL",
+      "name": "r_calf_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_elbow_link.STL",
+      "source": "assets/robot/meshes/r_elbow_link.STL",
+      "path": "assets/robot/meshes/r_elbow_link.STL",
+      "name": "r_elbow_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_hip_pitch_link.STL",
+      "source": "assets/robot/meshes/r_hip_pitch_link.STL",
+      "path": "assets/robot/meshes/r_hip_pitch_link.STL",
+      "name": "r_hip_pitch_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_hip_roll_link.STL",
+      "source": "assets/robot/meshes/r_hip_roll_link.STL",
+      "path": "assets/robot/meshes/r_hip_roll_link.STL",
+      "name": "r_hip_roll_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_shoulder_pitch_link.STL",
+      "source": "assets/robot/meshes/r_shoulder_pitch_link.STL",
+      "path": "assets/robot/meshes/r_shoulder_pitch_link.STL",
+      "name": "r_shoulder_pitch_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_shoulder_roll_link.STL",
+      "source": "assets/robot/meshes/r_shoulder_roll_link.STL",
+      "path": "assets/robot/meshes/r_shoulder_roll_link.STL",
+      "name": "r_shoulder_roll_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_thigh_link.STL",
+      "source": "assets/robot/meshes/r_thigh_link.STL",
+      "path": "assets/robot/meshes/r_thigh_link.STL",
+      "name": "r_thigh_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_upper_arm_link.STL",
+      "source": "assets/robot/meshes/r_upper_arm_link.STL",
+      "path": "assets/robot/meshes/r_upper_arm_link.STL",
+      "name": "r_upper_arm_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-r_wrist_link.STL",
+      "source": "assets/robot/meshes/r_wrist_link.STL",
+      "path": "assets/robot/meshes/r_wrist_link.STL",
+      "name": "r_wrist_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    },
+    {
+      "resourceId": "workspace-asset-assets-robot-meshes-torso_link.STL",
+      "source": "assets/robot/meshes/torso_link.STL",
+      "path": "assets/robot/meshes/torso_link.STL",
+      "name": "torso_link.STL",
+      "mimeType": "application/octet-stream",
+      "role": "mesh"
+    }
+  ],
+  "assetBase": "project",
+  "assetPaths": [
+    "assets/models/rgbd.onnx",
+    "assets/models/supervised.onnx",
+    "assets/robot/carpet.png",
+    "assets/robot/meshes/base_link.STL",
+    "assets/robot/meshes/camera_link.STL",
+    "assets/robot/meshes/head_pitch_link.STL",
+    "assets/robot/meshes/head_yaw_link.STL",
+    "assets/robot/meshes/l_ankle_pitch_link.STL",
+    "assets/robot/meshes/l_ankle_roll_link.STL",
+    "assets/robot/meshes/l_calf_link.STL",
+    "assets/robot/meshes/l_elbow_link.STL",
+    "assets/robot/meshes/l_hip_pitch_link.STL",
+    "assets/robot/meshes/l_hip_roll_link.STL",
+    "assets/robot/meshes/l_shoulder_pitch_link.STL",
+    "assets/robot/meshes/l_shoulder_roll_link.STL",
+    "assets/robot/meshes/l_thigh_link.STL",
+    "assets/robot/meshes/l_upper_arm_link.STL",
+    "assets/robot/meshes/l_wrist_link.STL",
+    "assets/robot/meshes/r_ankle_pitch_link.STL",
+    "assets/robot/meshes/r_ankle_roll_link.STL",
+    "assets/robot/meshes/r_calf_link.STL",
+    "assets/robot/meshes/r_elbow_link.STL",
+    "assets/robot/meshes/r_hip_pitch_link.STL",
+    "assets/robot/meshes/r_hip_roll_link.STL",
+    "assets/robot/meshes/r_shoulder_pitch_link.STL",
+    "assets/robot/meshes/r_shoulder_roll_link.STL",
+    "assets/robot/meshes/r_thigh_link.STL",
+    "assets/robot/meshes/r_upper_arm_link.STL",
+    "assets/robot/meshes/r_wrist_link.STL",
+    "assets/robot/meshes/torso_link.STL",
+    "assets/robot/scene.xml"
+  ]
+}

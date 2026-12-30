@@ -1,0 +1,26 @@
+_label: {en: Metrics, zh: 指标}
+candidates: auto
+tiles:
+  - metric:goal_cm
+  - metric:speed
+  - metric:head_yaw
+  - metric:head_pitch
+  - runtime:controlFrequency
+  - runtime:realtimeFactor
+metrics:
+  goal_cm:
+    label: {zh: 距终点, en: Goal distance}
+    digits: 1
+    unit: cm
+  speed:
+    label: {zh: 机身速率, en: Base speed}
+    digits: 2
+    unit: m/s
+  head_yaw:
+    label: {zh: 头部偏航, en: Head yaw}
+    digits: 1
+    unit: deg
+  head_pitch:
+    label: {zh: 头部俯仰, en: Head pitch}
+    digits: 1
+    unit: deg

@@ -1,0 +1,7 @@
+_label: {en: Watch, zh: 监控}
+candidates: auto
+watch:
+  - metric:goal_cm
+  - metric:speed
+  - metric:head_yaw
+  - metric:head_pitch

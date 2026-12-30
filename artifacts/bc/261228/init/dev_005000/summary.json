@@ -1,0 +1,53 @@
+{
+  "step": 5000,
+  "stage": 1,
+  "passed": false,
+  "scores": {
+    "mirror": {
+      "split": "mirror",
+      "native": false,
+      "device": "cuda:0",
+      "lag": 0,
+      "dt": 0.001,
+      "wall": 4.51,
+      "success": 55,
+      "n": 64,
+      "pairs": 23,
+      "worst": 23,
+      "by_pattern": {
+        "L": 23,
+        "R": 32
+      },
+      "reasons": {
+        "success": 55,
+        "timeout": 9
+      },
+      "mean_m": 1.3125785003257473,
+      "mean_goal_m": 0.03034069047516255
+    },
+    "double": {
+      "split": "double",
+      "native": false,
+      "device": "cuda:0",
+      "lag": 0,
+      "dt": 0.001,
+      "wall": 6.07,
+      "success": 61,
+      "n": 64,
+      "pairs": 0,
+      "worst": 15,
+      "by_pattern": {
+        "LL": 15,
+        "LR": 15,
+        "RL": 15,
+        "RR": 16
+      },
+      "reasons": {
+        "success": 61,
+        "timeout": 3
+      },
+      "mean_m": 1.9334443536556836,
+      "mean_goal_m": 0.06475432706631092
+    }
+  }
+}

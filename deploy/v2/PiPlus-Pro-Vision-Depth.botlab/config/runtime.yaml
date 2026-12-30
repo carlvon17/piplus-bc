@@ -1,0 +1,14 @@
+name: 小派 Pi Plus Pro · 深度避障与视觉巡线 V2
+# 每步 20 ms。默认演示约一圈，延长可继续巡线。
+steps: 4100
+track_speed_mps: 0.32
+lost_line_seconds: 0.64
+# 25 Hz 图像。连续多帧确认前方有箱再进入对正。
+obstacle_pixels: 24
+confirm_frames: 3
+trigger_m: 0.90
+handoff_m: 0.68
+# 仅在避障状态连续看不到箱体才回切。
+clear_seconds: 4.4
+# 从切入 V4 时的机器人坐标系出发，单位 m、m、rad。
+relative_goal: [2.635, 0.0, 0.0]

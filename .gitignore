@@ -1,0 +1,38 @@
+# Python, local environments and tools
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+*.dylib
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+build/
+dist/
+.idea/
+.vscode/
+.DS_Store
+.env
+.env.*
+*.log
+MUJOCO_LOG.TXT
+/outputs/
+/wandb/
+
+# Local artifacts. See assets.sha256 and docs/reproduction.md.
+*.zip
+*.pt
+*.pth
+*.onnx
+*.npz
+*.partial
+/data/robot/*
+!/data/robot/LICENSE
+/deploy/*/*.botlab/assets/
+/deploy/*/*.botlab/config/robot.preset.yaml
+/third_party/mjlab/src/mjlab/asset_zoo/robots/*/xmls/
+
+# Temporary staging for offline restores
+/.restore-*/

@@ -1,0 +1,13 @@
+Pi Plus Pro adaptation for SuperVisualMimic
+
+Upstream training code is reproduced in third_party/supervisualmimic/src at revision
+cf889b3f23abd894812b4dd0877268d08aa7a052 from
+https://github.com/SuperVisualMimic/SuperVisualMimic
+Copyright 2026 The SuperVisualMimic Authors.
+See third_party/supervisualmimic/LICENSE and third_party/supervisualmimic/NOTICE, including the acknowledgements
+for SuperMimic and the original third-party material.
+
+This supervised distribution retains only the upstream model, optimizer helpers
+and box geometry used during training. The Pi robot, teacher, visual controller
+and evaluation code are maintained outside this upstream source tree.
+See third_party/LICENSE.Tiangong-LoNG and data/robot/LICENSE for additional terms.

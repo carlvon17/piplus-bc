@@ -1,0 +1,98 @@
+{
+  "mujoco": "4.2.0",
+  "completed": true,
+  "steps": 4100,
+  "duration_s": 82.0,
+  "start_xy_m": [
+    2.35,
+    -1.25
+  ],
+  "end_xy_m": [
+    4.9133,
+    -2.22571
+  ],
+  "end_distance_m": 2.74272,
+  "closest_return_m": 0.00267,
+  "closest_return_s": 73.82,
+  "gate_times_s": [
+    9.58,
+    19.72,
+    29.84,
+    53.74,
+    62.36
+  ],
+  "lap_within_15cm": true,
+  "resumed_tracking": true,
+  "expected_mode_sequence": [
+    0,
+    1,
+    2,
+    3,
+    0
+  ],
+  "clean_lap": true,
+  "transitions": [
+    {
+      "mode": 0,
+      "t_s": 0.0,
+      "xy_m": [
+        2.35,
+        -1.25
+      ],
+      "visible": false,
+      "clear_s": 0.04
+    },
+    {
+      "mode": 1,
+      "t_s": 36.32,
+      "xy_m": [
+        3.0004,
+        1.3919
+      ],
+      "visible": true,
+      "clear_s": 0.0
+    },
+    {
+      "mode": 2,
+      "t_s": 38.4,
+      "xy_m": [
+        2.8097,
+        1.2792
+      ],
+      "visible": true,
+      "clear_s": 0.0
+    },
+    {
+      "mode": 3,
+      "t_s": 56.44,
+      "xy_m": [
+        0.0437,
+        1.3138
+      ],
+      "visible": false,
+      "clear_s": 4.4
+    },
+    {
+      "mode": 0,
+      "t_s": 57.72,
+      "xy_m": [
+        -0.0048,
+        1.2895
+      ],
+      "visible": false,
+      "clear_s": 5.68
+    }
+  ],
+  "physics_steps": 82000,
+  "first_box_contact_s": null,
+  "first_both_feet_out_s": null,
+  "first_fall_s": null,
+  "min_box_gap_m": 0.100338,
+  "min_box_gap_s": 49.856,
+  "min_support_margin_m": 0.108475,
+  "min_support_margin_s": 53.793,
+  "max_tilt_deg": 8.851,
+  "identical_first_step_after_reset": true,
+  "start_site_override": "03",
+  "archive_sha256": "d05a1796040af465cd89382b20fe3a16e5ecf72d9aa8d7c65b214ea128caef84"
+}

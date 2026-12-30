@@ -1,0 +1,13 @@
+# This repository runs from a checkout. See requirements/ for the platform profiles.
+[tool.ruff]
+target-version = "py312"
+src = ["src"]
+include = ["src/**/*.py", "scripts/**/*.py", "tests/**/*.py"]
+extend-exclude = ["deploy", "third_party", "outputs"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "third_party/supervisualmimic/src"]
