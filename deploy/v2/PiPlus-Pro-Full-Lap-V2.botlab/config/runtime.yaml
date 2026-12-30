@@ -1,4 +1,4 @@
-name: 小派 Pi Plus Pro · 深度避障与视觉巡线 V2
+name: 小派 Pi Plus Pro · 整圈巡线避障 V2
 # 每步 20 ms。默认演示约一圈，延长可继续巡线。
 steps: 4100
 track_speed_mps: 0.32

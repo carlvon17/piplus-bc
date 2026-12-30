@@ -254,10 +254,13 @@ def stage(project):
             "raycastGeomGroups": [0, 1, 2, 4, 5],
         },
     )
+    runtime = yaml.safe_load(
+        (BC_PROJECT / "config/runtime.yaml").read_text(encoding="utf-8")
+    )
     dump(
         cfg / "runtime.yaml",
         {
-            "name": "小派 Pi Plus Pro · V4 监督预训练 · 三箱绕行",
+            "name": runtime["name"],
             "control_hz": 50,
             "physics_hz": 1000,
             "camera_decimation": 2,

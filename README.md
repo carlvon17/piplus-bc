@@ -10,8 +10,8 @@
 
 | 演示 | 本地导入路径 | 操作说明 |
 | --- | --- | --- |
-| 原版 BC · 三箱直道，23 秒 | `deploy/bc/PiPlus-Pro-V4-Supervised.botlab.zip` | [观察终点与安全余量](deploy/bc/PiPlus-Pro-V4-Supervised.botlab/README.md) |
-| V2 · 自动巡线与避障，82 秒 | `deploy/v2/PiPlus-Pro-Vision-Depth.botlab.zip` | [观察巡线与避障交接](deploy/v2/PiPlus-Pro-Vision-Depth.botlab/README.md) |
+| 直道三箱绕行（BC），23 秒 | `deploy/bc/PiPlus-Pro-Three-Box-Slalom.botlab.zip` | [观察终点与安全余量](deploy/bc/PiPlus-Pro-Three-Box-Slalom.botlab/README.md) |
+| 整圈巡线避障 V2（AMP + BC），82 秒 | `deploy/v2/PiPlus-Pro-Full-Lap-V2.botlab.zip` | [观察巡线与避障交接](deploy/v2/PiPlus-Pro-Full-Lap-V2.botlab/README.md) |
 
 **从 Git 下载的副本**包含代码、动作清单、部署配置和验证记录。权重、参考动作、机器人资源和完整 ZIP 单独保管。拿到同一版本的离线资源包后，按[恢复说明](docs/reproduction.md#恢复资源)补齐文件。仅检查源码和交接逻辑时可直接运行以下命令。
 

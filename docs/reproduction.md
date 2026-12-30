@@ -78,10 +78,10 @@ export BOTLAB_SRC=/path/to/botlab-python/src
 ```bash
 ./reproduce.sh export
 ./reproduce.sh export-v2
-./reproduce.sh v2 outputs/v2/PiPlus-Pro-Vision-Depth.botlab.zip
+./reproduce.sh v2 outputs/v2/PiPlus-Pro-Full-Lap-V2.botlab.zip
 ```
 
-原版导出从固定检查点生成控制网络，读取 [BC 工程](../deploy/bc/PiPlus-Pro-V4-Supervised.botlab)的入口、面板和配置，并在生成后运行验证。V2 从原版 BC 的 ONNX 图构建模式开关，重建白线和障碍测量图，沿用 V2 的 AMP、RGB-D 和场景资源。输出分别在 `outputs/bc/` 和 `outputs/v2/`。重复导出时将 `PI_BOTLAB_RESULTS` 设为新的目录。
+原版导出从固定检查点生成控制网络，读取 [BC 工程](../deploy/bc/PiPlus-Pro-Three-Box-Slalom.botlab)的入口、面板和配置，并在生成后运行验证。V2 从原版 BC 的 ONNX 图构建模式开关，重建白线和障碍测量图，沿用 V2 的 AMP、RGB-D 和场景资源。输出分别在 `outputs/bc/` 和 `outputs/v2/`。重复导出时将 `PI_BOTLAB_RESULTS` 设为新的目录。
 
 ## 旧路径对照
 

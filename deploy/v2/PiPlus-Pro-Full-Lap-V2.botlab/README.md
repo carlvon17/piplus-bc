@@ -1,6 +1,6 @@
-# 小派 Pi Plus Pro · 深度避障与视觉巡线 V2
+# 小派 Pi Plus Pro · 整圈巡线避障 V2
 
-把 `PiPlus-Pro-Vision-Depth.botlab.zip` 导入 BotLab，确认工程名带有 V2，再运行。该工程有独立标识，可和第一版同时保留。默认从 01 出发，经过大弯、三箱区和小弯后继续巡线。演示时长为 82 秒，可在 `config/runtime.yaml` 调整。
+把 `PiPlus-Pro-Full-Lap-V2.botlab.zip` 导入 BotLab，确认工程名带有 V2，再运行。该工程有独立标识，可和直道三箱绕行工程同时保留。默认从 01 出发，经过大弯、三箱区和小弯后继续巡线。演示时长为 82 秒，可在 `config/runtime.yaml` 调整。
 
 ## 在网页上看第一次交接
 

@@ -50,5 +50,5 @@
   "max_tilt_deg": 4.978,
   "identical_first_step_after_reset": true,
   "scene_override": "boxes moved off the track to y=8 m",
-  "archive_sha256": "d05a1796040af465cd89382b20fe3a16e5ecf72d9aa8d7c65b214ea128caef84"
+  "archive_sha256": "0fe3569e1b224de093bb8dc8860f8d551376fb0593b902de17f9d54361711ebd"
 }

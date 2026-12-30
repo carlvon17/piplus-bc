@@ -1,11 +1,11 @@
-# 小派 Pi Plus Pro · 深度避障与视觉巡线 V2
+# 小派 Pi Plus Pro · 整圈巡线避障 V2
 
 这是 V4 监督策略对应的整圈 BotLab 工程，包含网页首跑、重置、巡线与避障交接修复。此目录与 [原版 BC](../bc/) 一起保留。
 
-本地导入 `deploy/v2/PiPlus-Pro-Vision-Depth.botlab.zip` 后，确认项目名以 V2 结尾。默认从 01 出发，仿真时长 82 秒。查看[工程操作与指标](PiPlus-Pro-Vision-Depth.botlab/README.md)或[恢复本地资源](../../docs/reproduction.md#恢复资源)。
+本地导入 `deploy/v2/PiPlus-Pro-Full-Lap-V2.botlab.zip` 后，确认项目名以 V2 结尾。默认从 01 出发，仿真时长 82 秒。查看[工程操作与指标](PiPlus-Pro-Full-Lap-V2.botlab/README.md)或[恢复本地资源](../../docs/reproduction.md#恢复资源)。
 
 - 工程 ID 为 `6c4743cb-9b77-468a-9266-f6b145c5ba39`。
-- ZIP 的 SHA-256 为 `d05a1796040af465cd89382b20fe3a16e5ecf72d9aa8d7c65b214ea128caef84`。重建已验证与原修复包字节一致，解压后 49 个文件与工程目录逐一相符。
+- ZIP 的 SHA-256 为 `0fe3569e1b224de093bb8dc8860f8d551376fb0593b902de17f9d54361711ebd`。与原修复包相比，仅更新了工程显示名和说明文档。解压后 49 个文件与工程目录逐一相符。
 - 原厂 AMP 负责巡线和对正。白线通过 RGB 识别，箱体通过深度图中的离地凸起检测。避障由原版 V4 监督策略接管。原工程的 `rgbd.onnx` 将相机、重力方向和颈部角度转换为局部高度图与白线信息。
 - V2 使用普通 ONNX 会话，把模式判断放入 `supervised.onnx`。只有模式 2 执行原 V4 计算图，其余模式清空循环状态。控制帧倒退时重置巡线历史、计时和切换状态。未重新训练权重。
 
@@ -35,7 +35,7 @@
 ./reproduce.sh v2 --empty
 ./reproduce.sh web  # 读取历史核算报告
 ./reproduce.sh export-v2
-cmp deploy/v2/PiPlus-Pro-Vision-Depth.botlab.zip outputs/v2/PiPlus-Pro-Vision-Depth.botlab.zip
+cmp deploy/v2/PiPlus-Pro-Full-Lap-V2.botlab.zip outputs/v2/PiPlus-Pro-Full-Lap-V2.botlab.zip
 ```
 
 [模式开关](../../src/piplus_bc/deployment/gate.py)直接读取原版 BC 的监督模型。[几何测量图](../../src/piplus_bc/deployment/export_lanes.py)使用相机深度和白线信息。如需重新测量网页表现，须重新采集姿态。将首跑、重跑、重置和灰箱测试的 `time`、`qpos` 数组分别保存为 `validation/` 下的 `v2-cold.npz`、`v2-replay.npz`、`v2-reset.npz`、`v2-gray.npz`。四份文件齐全后，`./reproduce.sh web` 会重新计算并与历史报告比较。
