@@ -18,7 +18,7 @@ python3 scripts/assets.py restore ../piplus-bc-assets.private.zip
 python3 scripts/assets.py check
 ```
 
-资源包按 [assets.sha256](../assets.sha256) 保存 380 个文件，约 1.11 GiB，包括两个检查点、教师缓存、动作、机器人资源、两套 BotLab 资产及 ZIP、网页验证轨迹。环境、原始终端日志和新运行输出不在包中。训练配置、指标、验证 JSON 与源代码随 Git 保存。恢复时校验每个文件，只补齐缺失项，同名内容不一致时中止。请在支持硬链接的文件系统上运行，并为待恢复文件预留足够空间。包没有加密，请通过受控渠道迁移。原始权重和两个 ZIP 在 Git 忽略范围内，请避免在完整工作目录执行会清除忽略文件的操作。
+资源包按 [assets.sha256](../assets.sha256) 保存 375 个文件，约 521 MiB，包括两个检查点、参考动作、机器人资源和两套 BotLab 资产及 ZIP。教师反馈缓存与网页仿真原始轨迹不随包分发。环境、原始终端日志和新运行输出不在包中。训练配置、指标、验证 JSON 与源代码随 Git 保存。恢复时校验每个文件，只补齐缺失项，同名内容不一致时中止。请在支持硬链接的文件系统上运行，并为待恢复文件预留足够空间。包没有加密，请通过受控渠道迁移。原始权重和两个 ZIP 在 Git 忽略范围内，请避免在完整工作目录执行会清除忽略文件的操作。
 
 ## 环境
 
@@ -47,12 +47,12 @@ export BOTLAB_SRC=/path/to/botlab-python/src
 ## 验证
 
 ```bash
-./reproduce.sh check      # 资源签名、动作库、检查点、教师表、两个 ZIP
+./reproduce.sh check      # 资源签名、动作库、检查点、两个 ZIP 及已有的教师缓存
 ./reproduce.sh test       # 本机完整测试或纯源码测试
 ./reproduce.sh replay     # 逐条回放 213 条动作，物理步长 1 ms
 ./reproduce.sh botlab     # 原版 BC，逐帧对照 PyTorch 与 ONNX
 ./reproduce.sh v2         # V2 整圈，默认起点 01
-./reproduce.sh web        # 复算已记录的网页轨迹，不会启动浏览器
+./reproduce.sh web        # 查看已保存的网页核算报告，不会启动浏览器
 ./reproduce.sh validate   # 原版权重的 36 个验证场景
 ```
 
@@ -60,7 +60,7 @@ export BOTLAB_SRC=/path/to/botlab-python/src
 
 ## 复训
 
-固定输入为 [176 条训练动作](../data/motions/manifest.json)及 `artifacts/cache/train_feedback.npz`。教师表只参与训练。初训与细化使用同一种子、768 个仿真环境、5 ms 仿真步长、20 ms 控制周期、每次刷新 924 步和 1,024 的批量。具体学习率、采样混合比例与刷新配置保存在[初训记录](../artifacts/bc/261228/init/config.json)和[细化记录](../artifacts/bc/261228/refine/config.json)。
+复训使用 [176 条训练动作](../data/motions/manifest.json)。首次运行时自动生成 `outputs/cache/train_feedback.npz`，已有文件时核验并复用。该缓存只参与训练，回放和部署均无需它。初训与细化使用同一种子、768 个仿真环境、5 ms 仿真步长、20 ms 控制周期、每次刷新 924 步和 1,024 的批量。具体学习率、采样混合比例与刷新配置保存在[初训记录](../artifacts/bc/261228/init/config.json)和[细化记录](../artifacts/bc/261228/refine/config.json)。
 
 ```bash
 ./reproduce.sh train
@@ -69,7 +69,7 @@ export BOTLAB_SRC=/path/to/botlab-python/src
 
 训练在新目录生成 `init/actor.pt` 和 `refine/actor.pt`。再次训练可设置 `PI_RUN_ROOT=outputs/another-run`。原版最终权重为 `artifacts/bc/261228/refine/actor.pt`。GPU 数值差异可能导致复训权重与原件不同。
 
-需要独立重建教师表时，可运行 `PI_FEEDBACK_TABLE=outputs/rebuilt/train_feedback.npz ./reproduce.sh feedback`。若指定文件已存在，该命令会核验它。复训使用重建表时给 `train` 传相同的环境变量。
+可运行 `./reproduce.sh feedback` 单独生成或核验教师表。若要指定其他位置，给 `feedback` 和 `train` 设置相同的 `PI_FEEDBACK_TABLE` 路径。
 
 `./reproduce.sh motions` 从 [AnyMotion 上肢轨迹及求解记录](../data/authoring/sightline)、原始场景布局及步态参数重建动作，工作目录是 `outputs/motion_builder/`，完成后写入 `outputs/motions/`。使用 `./reproduce.sh replay --out outputs/motions` 回放。原权重会核验原始动作清单和机器人模型的字节签名，保留原件可避免重建差异影响加载。
 
@@ -94,7 +94,7 @@ export BOTLAB_SRC=/path/to/botlab-python/src
 | `pi_robot/assets/` | `data/robot/` |
 | `pi_svm/v4/data/`、`pi_svm/v4/cases/` | `data/motions/`、`data/evaluation/cases/` |
 | `runs/v4_base/261228/` | `artifacts/bc/261228/` |
-| `runs/v4_base/train_feedback.npz` | `artifacts/cache/train_feedback.npz` |
+| `runs/v4_base/train_feedback.npz` | `outputs/cache/train_feedback.npz`（按需生成） |
 | `pi_svm/v4/results/` | 工程和原场验证在 `deploy/bc/`，训练及视野报告在 `artifacts/bc/` |
 | `hybrid_web/` | 工程和验证记录在 `deploy/v2/`，生成与评分程序在 `src/piplus_bc/deployment/` |
 | `mjlab_research/`、`pi_svm/upstream/` | `third_party/mjlab/`、`third_party/supervisualmimic/` |

@@ -1,6 +1,5 @@
 ae55176ae945db1333ae728754d68b1d7f88f4023a02f1be4a21792a16d06b51  artifacts/bc/261228/init/actor.pt
 1ee075fcd04c796ccf6a1d7b4dfa7f1817c2c3fe5c318f8e583412eceed1945b  artifacts/bc/261228/refine/actor.pt
-0a19edcc7e9c667faab542cf8f16700420f890b74340be7fc1185c671f670472  artifacts/cache/train_feedback.npz
 3aef0b6cc3b54338c476a7adb7ec039bded369f96f4fb47028752a29961d9145  data/authoring/sightline/arc.npz
 e57191af3375855202c18195b7e157404e25e841ff6a28e2f25f7b744a2f0ec0  data/motions/calibration/B01_00.npz
 9f2266de41922337dd12e179720f7a78aa13f1255c8c26e70c06b715d5ad589f  data/motions/train/B02_00.npz
@@ -313,10 +312,6 @@ c963c5cecd4200d9f5176f0b1f609b81250a528c060fe29c4daa207faedc894b  deploy/v2/PiPl
 2b05b54e776c92c9a78907eff3f22e81a558b12ea060c3840a79d4fe5e496c0d  deploy/v2/PiPlus-Pro-Vision-Depth.botlab/assets/robot/scene.xml
 a5ce6dc1f1fcca936bfc3ced877ce3045b05ca79abdb76e0587377fdf1c05fe1  deploy/v2/PiPlus-Pro-Vision-Depth.botlab/config/robot.preset.yaml
 d05a1796040af465cd89382b20fe3a16e5ecf72d9aa8d7c65b214ea128caef84  deploy/v2/PiPlus-Pro-Vision-Depth.botlab.zip
-70761a66a18032fe2fe8120582b5beabfc41a62be35885fbb560bd80ca1b382b  deploy/v2/validation/v2-cold.npz
-2a20e676c94bf55854710b89540a2bcd70666574d57630cd822995308c3d9b5f  deploy/v2/validation/v2-gray.npz
-e7e81257eb288873a070106b39c529da7f4af2d77976505246e3f4ced8a79109  deploy/v2/validation/v2-replay.npz
-0bcc049d668a8db51cdda44d9d8dbea9eaa933a8289c90f7ce2bdd10737374fe  deploy/v2/validation/v2-reset.npz
 6617f3fb22b604a66c27e16d2397f305fcdca8a781248abdbabbf69c9fe6a3c5  third_party/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/d405.stl
 5ac61c0313ed00c38655e41681af1b8b307cf8d5ef57209a75f215cea02df754  third_party/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2.stl
 b879cc07f547b7a2ac52e428dd206e80a0d4b0e805cb56b9a8230df04a690923  third_party/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__10.stl

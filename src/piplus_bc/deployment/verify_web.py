@@ -1,12 +1,8 @@
 """Score poses captured at each 50 Hz BotLab Web control step. No policy input."""
 
 import json
+import sys
 from types import SimpleNamespace
-
-import mujoco as mj
-import numpy as np
-
-from piplus_bc.deployment.verify_v2 import Audit
 
 from ..paths import V2_PROJECT
 
@@ -15,6 +11,11 @@ SCENE = V2_PROJECT / "assets/robot/scene.xml"
 
 
 def score(path):
+    import mujoco as mj
+    import numpy as np
+
+    from .verify_v2 import Audit
+
     with np.load(path, allow_pickle=False) as capture:
         time, poses = capture["time"], capture["qpos"]
     assert len(time) == len(poses) > 0
@@ -60,8 +61,20 @@ def score(path):
 
 
 if __name__ == "__main__":
-    expected = json.loads((DATA / "web.json").read_text())
-    tests = {name: score(DATA / f"{name}.npz") for name in expected}
+    report = (DATA / "web.json").read_text(encoding="utf-8")
+    expected = json.loads(report)
+    captures = {name: DATA / f"{name}.npz" for name in expected}
+    missing = [path.name for path in captures.values() if not path.is_file()]
+    if len(missing) == len(captures):
+        print(
+            "Archived Web report only. Raw captures are absent, no scores recomputed.",
+            file=sys.stderr,
+        )
+        sys.stdout.write(report)
+        raise SystemExit(0)
+    if missing:
+        raise SystemExit("Incomplete Web captures. Missing " + ", ".join(missing))
+    tests = {name: score(path) for name, path in captures.items()}
     print(json.dumps(tests, ensure_ascii=False, indent=2, allow_nan=False))
     if tests != expected:
         raise SystemExit("Recomputed Web scores differ from the frozen report")

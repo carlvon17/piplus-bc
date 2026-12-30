@@ -25,7 +25,7 @@ case "$command" in
     check)
         python3 scripts/assets.py check
         python3 scripts/verify.py
-        python3 -m piplus_bc.feedback artifacts/cache/train_feedback.npz --verify ;;
+        bash scripts/pretrain.sh check ;;
     test)      python3 -m unittest discover -s tests -v ;;
     replay)    python3 -m piplus_bc.reference --verify "$@" ;;
     motions)   python3 -m piplus_bc.authoring.generate --finalize "$@" ;;

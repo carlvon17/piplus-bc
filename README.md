@@ -13,7 +13,7 @@
 | 原版 BC · 三箱直道，23 秒 | `deploy/bc/PiPlus-Pro-V4-Supervised.botlab.zip` | [观察终点与安全余量](deploy/bc/PiPlus-Pro-V4-Supervised.botlab/README.md) |
 | V2 · 自动巡线与避障，82 秒 | `deploy/v2/PiPlus-Pro-Vision-Depth.botlab.zip` | [观察巡线与避障交接](deploy/v2/PiPlus-Pro-Vision-Depth.botlab/README.md) |
 
-**从 Git 下载的副本**包含代码、动作清单、部署配置和验证记录。权重、轨迹、机器人资源和完整 ZIP 单独保管。拿到同一版本的离线资源包后，按[恢复说明](docs/reproduction.md#恢复资源)补齐文件。仅检查源码和交接逻辑时可直接运行以下命令。
+**从 Git 下载的副本**包含代码、动作清单、部署配置和验证记录。权重、参考动作、机器人资源和完整 ZIP 单独保管。拿到同一版本的离线资源包后，按[恢复说明](docs/reproduction.md#恢复资源)补齐文件。仅检查源码和交接逻辑时可直接运行以下命令。
 
 ```bash
 python3 -m venv .venv-test
@@ -22,7 +22,7 @@ python -m pip install PyYAML
 ./reproduce.sh test
 ```
 
-在已有训练环境的机器上直接运行 `./reproduce.sh test`。缺少私有资源时会跳过机器人限位和两个 ONNX 测试。完整性检查用 `./reproduce.sh check`，它会逐项核对资源、两阶段权重、动作库、教师表和两个 BotLab 包。
+在已有训练环境的机器上直接运行 `./reproduce.sh test`。缺少私有资源时会跳过机器人限位和两个 ONNX 测试。完整性检查用 `./reproduce.sh check`，它会逐项核对资源、两阶段权重、动作库和两个 BotLab 包。教师反馈缓存由复训程序按需生成，已有缓存时会一并核验。
 
 ## 策略如何工作
 

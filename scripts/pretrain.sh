@@ -7,21 +7,23 @@ export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 export WANDB_MODE=offline WANDB_DISABLED=true
 if [[ $(uname -s) == Linux ]]; then export MUJOCO_GL="${MUJOCO_GL:-egl}"; fi
 root="${PI_RUN_ROOT:-outputs/training}"
-table="${PI_FEEDBACK_TABLE:-artifacts/cache/train_feedback.npz}"
+table="${PI_FEEDBACK_TABLE:-outputs/cache/train_feedback.npz}"
 seed=${1:-261228}
-if [[ "$seed" != 261228 && "$seed" != feedback ]]; then
-    echo 'Expected feedback or 261228' >&2
-    exit 2
-fi
-if [[ -z "${PI_FEEDBACK_TABLE:-}" && ! -f "$table" ]]; then
-    table=outputs/cache/train_feedback.npz
-fi
+case "$seed" in
+    check)
+        if [[ ! -f "$table" ]]; then
+            echo "Optional feedback cache absent. Training will generate it on demand."
+            exit 0
+        fi ;;
+    feedback|261228) ;;
+    *) echo 'Expected check, feedback or 261228' >&2; exit 2 ;;
+esac
 if [[ -f "$table" ]]; then
     python3 -m piplus_bc.feedback "$table" --verify
 else
     python3 -m piplus_bc.feedback "$table"
 fi
-if [[ "$seed" == feedback ]]; then exit 0; fi
+if [[ "$seed" != 261228 ]]; then exit 0; fi
 r="$root/$seed"
 # Tutor resets everyone to frame 0 on refresh. Include the longest finish.
 length=$(python3 -c 'import json

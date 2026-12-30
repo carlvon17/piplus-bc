@@ -20,7 +20,7 @@
 | [03](validation/native-03.json) | 10.03 cm | 完成整圈，恢复巡线 |
 | [移走箱体](validation/native-empty.json) | 不适用 | 完成整圈，始终由 AMP 巡线 |
 
-[网页核算结果](validation/web.json)来自修复时保存的逐帧姿态，可直接用保存的姿态数据复算。原网页环境为本机 BotLab 前端 edf8707、SDK 0.5.0、WASM 推理与硬件渲染。首跑、同页重新运行、手动重置后运行各有 4,100 帧，三轮全身最小箱距依次为 10.03、10.06、10.04 cm，均通过五个检查区并回到起点 11 cm 内。灰色箱体测试从弯道出口起步，最小箱距 9.72 cm。网页数据每 20 ms 采样，无法排除两帧之间的短时接触。
+[网页核算结果](validation/web.json)由修复时采集的逐帧姿态计算得出。原始轨迹已清理，保留核算报告和采集脚本。原网页环境为本机 BotLab 前端 edf8707、SDK 0.5.0、WASM 推理与硬件渲染。首跑、同页重新运行、手动重置后运行各有 4,100 帧，三轮全身最小箱距依次为 10.03、10.06、10.04 cm，均通过五个检查区并回到起点 11 cm 内。灰色箱体测试从弯道出口起步，最小箱距 9.72 cm。网页数据每 20 ms 采样，无法排除两帧之间的短时接触。
 
 [面板抽样](validation/panel.json)仅保留 V2 轮次，控件异步刷新，手动重置轮没有完整的面板抽样。[采集脚本](validation/record_poses.js)用于历史网页测试副本，未打进项目包。控制器不读取评分用的全局姿态或箱体坐标。未验证线上站点或真机。10 cm 是评估标准，控制策略没有硬性距离保证。
 
@@ -33,9 +33,9 @@
 ./reproduce.sh v2 --start 02
 ./reproduce.sh v2 --start 03
 ./reproduce.sh v2 --empty
-./reproduce.sh web
+./reproduce.sh web  # 读取历史核算报告
 ./reproduce.sh export-v2
 cmp deploy/v2/PiPlus-Pro-Vision-Depth.botlab.zip outputs/v2/PiPlus-Pro-Vision-Depth.botlab.zip
 ```
 
-[模式开关](../../src/piplus_bc/deployment/gate.py)直接读取原版 BC 的监督模型。[几何测量图](../../src/piplus_bc/deployment/export_lanes.py)使用相机深度和白线信息。网页验证数据在本地 `deploy/v2/validation/v2-*.npz`，可通过资源包恢复。
+[模式开关](../../src/piplus_bc/deployment/gate.py)直接读取原版 BC 的监督模型。[几何测量图](../../src/piplus_bc/deployment/export_lanes.py)使用相机深度和白线信息。如需重新测量网页表现，须重新采集姿态。将首跑、重跑、重置和灰箱测试的 `time`、`qpos` 数组分别保存为 `validation/` 下的 `v2-cold.npz`、`v2-replay.npz`、`v2-reset.npz`、`v2-gray.npz`。四份文件齐全后，`./reproduce.sh web` 会重新计算并与历史报告比较。
