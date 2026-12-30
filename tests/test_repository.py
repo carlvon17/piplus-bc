@@ -4,6 +4,7 @@ import hashlib
 import json
 import unittest
 from collections import Counter
+from zipfile import ZipFile
 
 from piplus_bc.paths import (
     AUTHORING,
@@ -50,9 +51,7 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(
             digest(AUTHORING / "source_layouts.json"), bank["layout_sha256"]
         )
-        self.assertEqual(
-            self.asset_digest(AUTHORING / "sightline/arc.npz"), bank["arm_sha256"]
-        )
+        self.assertEqual(digest(AUTHORING / "sightline/arc.npz"), bank["arm_sha256"])
         self.assertEqual(
             Counter(c["split"] for c in bank["clips"]),
             {"train": 176, "validation": 36, "calibration": 1},
@@ -60,6 +59,8 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(len(set(c["path"] for c in bank["clips"])), 213)
         for clip in bank["clips"]:
             self.assertEqual(self.asset_digest(MOTIONS / clip["path"]), clip["sha256"])
+        expected = {CHECKPOINT, *(MOTIONS / c["path"] for c in bank["clips"])}
+        self.assertEqual({ROOT / name for name in self.assets}, expected)
 
     def test_evaluation_fixtures(self):
         expected = digests(FIXTURES.parent / "fixtures.sha256")
@@ -74,33 +75,39 @@ class RepositoryTests(unittest.TestCase):
             [(s["stage"], s["step"]) for s in run["stages"]],
             [("init", 5000), ("refine", 3000)],
         )
-        for stage in run["stages"]:
-            self.assertEqual(
-                self.asset_digest(BC_RUN / stage["stage"] / "actor.pt"), stage["sha256"]
-            )
+        self.assertEqual(self.asset_digest(CHECKPOINT), run["stages"][-1]["sha256"])
         record = read(BC_PROJECT.with_suffix(".verification.json"))
         self.assertEqual(self.asset_digest(CHECKPOINT), record["checkpoint_sha256"])
         self.assertEqual(
-            self.asset_digest(BC_PROJECT.with_suffix(".botlab.zip")),
+            digest(BC_PROJECT.with_suffix(".botlab.zip")),
             record["archive_sha256"],
         )
+        lap_digest = digest(V2_PROJECT.with_suffix(".botlab.zip"))
         for site in ("01", "02", "03", "empty"):
             lap = read(V2_PROJECT.parent / "validation" / f"native-{site}.json")
             self.assertTrue(
                 lap["clean_lap"] and lap["identical_first_step_after_reset"]
             )
-            self.assertEqual(
-                self.asset_digest(V2_PROJECT.with_suffix(".botlab.zip")),
-                lap["archive_sha256"],
-            )
+            self.assertEqual(lap_digest, lap["archive_sha256"])
 
     def test_botlab_file_inventory(self):
         for project in (BC_PROJECT, V2_PROJECT):
             info = read(project / "botlab.project.json")
-            for name in [*info["files"], *(asset["path"] for asset in info["assets"])]:
-                path = project / name
-                if not path.is_file():
-                    self.assertIn(path.relative_to(ROOT).as_posix(), self.assets)
+            names = [
+                "botlab.project.json",
+                *info["files"],
+                *(asset["path"] for asset in info["assets"]),
+            ]
+            with ZipFile(project.with_suffix(".botlab.zip")) as bundle:
+                self.assertCountEqual(bundle.namelist(), names)
+                self.assertIsNone(bundle.testzip())
+                for name in names:
+                    if name.startswith("assets/") or name == "config/robot.preset.yaml":
+                        self.assertGreater(bundle.getinfo(name).file_size, 0)
+                    else:
+                        self.assertEqual(
+                            bundle.read(name), (project / name).read_bytes()
+                        )
 
 
 if __name__ == "__main__":

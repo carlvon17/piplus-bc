@@ -62,13 +62,12 @@ def main():
         raise ValueError("Unexpected motion splits")
     for clip in clips:
         check(MOTIONS / clip["path"], clip["sha256"])
-    for stage in report["stages"]:
-        path = BC_RUN / stage["stage"] / "actor.pt"
-        check(path, stage["sha256"])
-        _, cfg, step = actor_from(path)
-        if (cfg.seed, step) != (261228, stage["step"]):
-            raise ValueError(f"Unexpected checkpoint metadata in {path}")
-    print(f"Verified {len(clips)} motions and both supervised checkpoints")
+    final = report["stages"][-1]
+    check(CHECKPOINT, final["sha256"])
+    _, cfg, step = actor_from(CHECKPOINT)
+    if (final["stage"], cfg.seed, step) != ("refine", 261228, final["step"]):
+        raise ValueError(f"Unexpected checkpoint metadata in {CHECKPOINT}")
+    print(f"Verified {len(clips)} motions and the final BC checkpoint")
     record = read(BC_PROJECT.with_suffix(".verification.json"))
     check(CHECKPOINT, record["checkpoint_sha256"])
     verify_project(BC_PROJECT, record["archive_sha256"])

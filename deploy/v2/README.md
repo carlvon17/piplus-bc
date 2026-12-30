@@ -2,7 +2,7 @@
 
 这是 V4 监督策略对应的整圈 BotLab 工程，包含网页首跑、重置、巡线与避障交接修复。此目录与 [原版 BC](../bc/) 一起保留。
 
-本地导入 `deploy/v2/PiPlus-Pro-Full-Lap-V2.botlab.zip` 后，确认项目名以 V2 结尾。默认从 01 出发，仿真时长 82 秒。查看[工程操作与指标](PiPlus-Pro-Full-Lap-V2.botlab/README.md)或[恢复本地资源](../../docs/reproduction.md#恢复资源)。
+在 [BotLab 网页版](https://botlab.enkeebot.com) 选择「文件 → 打开工程文件 / ZIP…」，直接打开[整圈巡线避障 V2 工程 ZIP](PiPlus-Pro-Full-Lap-V2.botlab.zip)，点击「运行」。默认从 01 出发，仿真时长 82 秒。无需训练资源包。查看[工程操作与指标](PiPlus-Pro-Full-Lap-V2.botlab/README.md)。
 
 - 工程 ID 为 `6c4743cb-9b77-468a-9266-f6b145c5ba39`。
 - ZIP 的 SHA-256 为 `0fe3569e1b224de093bb8dc8860f8d551376fb0593b902de17f9d54361711ebd`。与原修复包相比，仅更新了工程显示名和说明文档。解压后 49 个文件与工程目录逐一相符。
@@ -26,7 +26,7 @@
 
 ## 复测与构建
 
-在项目根目录按[运行与复现说明](../../docs/reproduction.md)准备资源和 SDK。以下命令使用原包复测，新增导出使用独立输出目录。
+在项目根目录按[运行与复现说明](../../docs/reproduction.md)准备 Python 环境和 SDK。以下命令使用原包复测，新增导出使用独立输出目录。
 
 ```bash
 ./reproduce.sh v2

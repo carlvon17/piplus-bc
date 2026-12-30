@@ -21,6 +21,15 @@ fi
 actor=artifacts/bc/261228/refine/actor.pt
 command="${1:-check}"
 if (( $# )); then shift; fi
+# Native tools use loose assets. BotLab itself opens the bundled ZIP directly.
+case "$command" in
+    check|replay|motions|feedback|train|validate|botlab|export|export-v2)
+        python3 scripts/prepare_botlab.py ;;
+    web)
+        if compgen -G "deploy/v2/validation/v2-*.npz" > /dev/null; then
+            python3 scripts/prepare_botlab.py
+        fi ;;
+esac
 case "$command" in
     check)
         python3 scripts/assets.py check

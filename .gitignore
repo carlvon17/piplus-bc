@@ -30,6 +30,11 @@ MUJOCO_LOG.TXT
 *.partial
 /data/robot/*
 !/data/robot/LICENSE
+!/data/robot/scene.xml
+!/data/robot/pro.preset.yaml
+!/data/authoring/sightline/arc.npz
+!/deploy/bc/PiPlus-Pro-Three-Box-Slalom.botlab.zip
+!/deploy/v2/PiPlus-Pro-Full-Lap-V2.botlab.zip
 /deploy/*/*.botlab/assets/
 /deploy/*/*.botlab/config/robot.preset.yaml
 /third_party/mjlab/src/mjlab/asset_zoo/robots/*/xmls/

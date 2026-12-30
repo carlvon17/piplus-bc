@@ -1,31 +1,33 @@
 """Check the exported model boundary against the original supervised model."""
 
 import unittest
+from importlib.util import find_spec
+from zipfile import ZipFile
 
-from piplus_bc.paths import BC_PROJECT
-from piplus_bc.paths import V2_PROJECT as PROJECT
-
-SOURCE = BC_PROJECT / "assets/models/supervised.onnx"
+from piplus_bc.paths import BC_PROJECT, V2_PROJECT
 
 
-def load(path):
+def load(project, name):
     import onnxruntime as ort
 
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 1
     opts.inter_op_num_threads = 1
-    return ort.InferenceSession(
-        str(path), sess_options=opts, providers=["CPUExecutionProvider"]
-    )
+    with ZipFile(project.with_suffix(".botlab.zip")) as bundle:
+        return ort.InferenceSession(
+            bundle.read(f"assets/models/{name}.onnx"),
+            sess_options=opts,
+            providers=["CPUExecutionProvider"],
+        )
 
 
-@unittest.skipUnless(SOURCE.is_file(), "requires local ONNX assets")
+@unittest.skipUnless(find_spec("onnxruntime"), "requires ONNX Runtime")
 class WebModelTest(unittest.TestCase):
     def test_gated_v4(self):
         import numpy as np
 
-        model = load(PROJECT / "assets/models/supervised.onnx")
-        original = load(SOURCE)
+        model = load(V2_PROJECT, "supervised")
+        original = load(BC_PROJECT, "supervised")
         rng = np.random.default_rng(241230)
         state = np.zeros((1, 779), np.float32)
         for mode in [0, 1, 2, 2, 2, 3, 0, 2, 2, 3]:
@@ -46,7 +48,7 @@ class WebModelTest(unittest.TestCase):
     def test_depth_decision_does_not_depend_on_color(self):
         import numpy as np
 
-        model = load(PROJECT / "assets/models/lanes.onnx")
+        model = load(V2_PROJECT, "lanes")
         frame = np.zeros((1, 62213), np.float32)
         frame[0, 2] = -1.0
         frame[0, 4] = 0.63837165

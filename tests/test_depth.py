@@ -4,6 +4,7 @@ import sys
 import unittest
 from itertools import pairwise
 from types import SimpleNamespace
+from zipfile import ZipFile
 
 import yaml
 
@@ -129,11 +130,9 @@ class NavigationTest(unittest.TestCase):
         self.assertTrue(all(y > 0 for x, y, n in centers))
         self.assertLess(max(abs(a[1] - b[1]) for a, b in pairwise(centers)), 0.12)
 
-    @unittest.skipUnless(
-        (PROJECT / "config/robot.preset.yaml").is_file(), "requires local robot preset"
-    )
     def test_joint_limits_follow_preset(self):
-        preset = config("robot.preset.yaml")
+        with ZipFile(PROJECT.with_suffix(".botlab.zip")) as bundle:
+            preset = yaml.safe_load(bundle.read("config/robot.preset.yaml"))
         self.assertEqual(
             LIMITS, [preset["limits"]["position"][j] for j in preset["jointNames"]]
         )

@@ -6,19 +6,31 @@
 
 ## 恢复资源
 
-已有完整项目可直接校验。只有 Git 源码时，从原机器取得同版本的私有资源包。脚本只使用 Python 3.12 及以上的标准库。
+### 在 BotLab 看演示
+
+两个完整的 BotLab ZIP 随源码提供。按[首页操作步骤](../README.md#直接在-botlab-运行)打开其中一个即可。以下命令用于本地复现。
+
+### 恢复 BC 权重和动作
+
+将 `piplus-bc-source.zip` 解压为 `piplus-bc/`，把同一版本的 `piplus-bc-assets.private.zip` 放在该目录旁边，保留资源包的 ZIP 格式。在 `piplus-bc/` 内用 Python 3.12 或更高版本执行下列命令，只需标准库。
 
 ```bash
-# 原机器，目标目录须存在，目标文件须为新文件
-python3 scripts/assets.py check
-python3 scripts/assets.py pack ../piplus-bc-assets.private.zip
-
-# 新机器，在同一提交的源码根目录执行
 python3 scripts/assets.py restore ../piplus-bc-assets.private.zip
 python3 scripts/assets.py check
 ```
 
-资源包按 [assets.sha256](../assets.sha256) 保存 375 个文件，约 521 MiB，包括两个检查点、参考动作、机器人资源和两套 BotLab 资产及 ZIP。教师反馈缓存与网页仿真原始轨迹不随包分发。环境、原始终端日志和新运行输出不在包中。训练配置、指标、验证 JSON 与源代码随 Git 保存。恢复时校验每个文件，只补齐缺失项，同名内容不一致时中止。请在支持硬链接的文件系统上运行，并为待恢复文件预留足够空间。包没有加密，请通过受控渠道迁移。原始权重和两个 ZIP 在 Git 忽略范围内，请避免在完整工作目录执行会清除忽略文件的操作。
+[校验清单](../assets.sha256)列出资源包中的全部 214 个文件，合计约 199 MiB。
+
+| 文件 | 用途 |
+| --- | --- |
+| `artifacts/bc/261228/refine/actor.pt` | 种子 261228 的最终监督策略，初训权重由复训过程自行生成 |
+| `data/motions/{train,validation,calibration}/*.npz` | 176 条训练、36 条验证和 1 条校准动作，按[动作清单](../data/motions/manifest.json)逐条校验 |
+
+恢复只补齐缺失文件，遇到同名内容不一致会中止。请使用支持硬链接的文件系统。如需从已恢复的目录重新打包，可运行 `python3 scripts/assets.py pack ../new-assets.zip`，目标文件须不存在。资源包未加密。
+
+### 本地仿真与导出所需的文件
+
+训练使用的原始场景、机器人初始配置和 AnyMotion 上肢轨迹随源码提供。第一次运行 `./reproduce.sh check`、复训或导出命令时，脚本校验两个内置 BotLab ZIP，再从中补齐工程资产，并将直道工程的网格与地毯贴图复制到 `data/robot/`。训练仍使用原始的 `data/robot/scene.xml`。本地同名文件如果与包内资产不同，脚本会停止并报告路径。请保留两个工程 ZIP。
 
 ## 环境
 
@@ -42,12 +54,12 @@ BotLab 仿真和构建需要另装带原生运行时的 BotLab Python SDK。验�
 export BOTLAB_SRC=/path/to/botlab-python/src
 ```
 
-入口优先使用已激活的环境。原 Mac 上请保留 `.venv-pi-svm` 和 `.venv`，前者还会加载后者的基础包。新机器按平台建立一个环境即可。不要复制虚拟环境到新机器。
+入口优先使用已激活的环境。每个平台建立一个环境即可。
 
 ## 验证
 
 ```bash
-./reproduce.sh check      # 资源签名、动作库、检查点、两个 ZIP 及已有的教师缓存
+./reproduce.sh check      # 资源签名、动作库、最终权重、两个 ZIP 及已有的教师缓存
 ./reproduce.sh test       # 本机完整测试或纯源码测试
 ./reproduce.sh replay     # 逐条回放 213 条动作，物理步长 1 ms
 ./reproduce.sh botlab     # 原版 BC，逐帧对照 PyTorch 与 ONNX
@@ -55,6 +67,8 @@ export BOTLAB_SRC=/path/to/botlab-python/src
 ./reproduce.sh web        # 查看已保存的网页核算报告，不会启动浏览器
 ./reproduce.sh validate   # 原版权重的 36 个验证场景
 ```
+
+整圈复测 `./reproduce.sh v2` 和 `./reproduce.sh export-v2` 可直接使用源码包中的工程，需安装对应依赖和 SDK。原版 BC 的逐帧对照和导出需要先恢复最终权重。
 
 原版 BC 复测报告写入 `outputs/verification/`。V2 复测默认打印结果，可通过 `-o outputs/verification/lap.json` 另存。36 个场景的报告默认保存到 `outputs/validation_native.json`。
 
