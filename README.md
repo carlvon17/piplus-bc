@@ -4,16 +4,20 @@
 
 [运行与复现](docs/reproduction.md) · [整圈 V2](deploy/v2/README.md) · [训练结果](artifacts/bc/training.json) · [资源和许可](LICENSE.md)
 
-## 先看演示
+## BotLab 工程
 
-在有配套资源的本地副本中，直接把对应 ZIP 导入 BotLab 后点击播放。无需安装训练环境。
+点击工程名可查看控制器源码、配置和操作说明。GitHub 源码包还包含训练程序、动作清单和验证记录。完整 BotLab ZIP、权重、参考动作和机器人资源单独保存在私有资源包中。
 
-| 演示 | 本地导入路径 | 操作说明 |
-| --- | --- | --- |
-| 直道三箱绕行（BC），23 秒 | `deploy/bc/PiPlus-Pro-Three-Box-Slalom.botlab.zip` | [观察终点与安全余量](deploy/bc/PiPlus-Pro-Three-Box-Slalom.botlab/README.md) |
-| 整圈巡线避障 V2（AMP + BC），82 秒 | `deploy/v2/PiPlus-Pro-Full-Lap-V2.botlab.zip` | [观察巡线与避障交接](deploy/v2/PiPlus-Pro-Full-Lap-V2.botlab/README.md) |
+| 工程源码 | 控制方式 | 演示时长 | 恢复资源后的本地导入路径 |
+| --- | --- | --- | --- |
+| [小派 Pi Plus Pro · 直道三箱绕行](deploy/bc/PiPlus-Pro-Three-Box-Slalom.botlab/) | BC 避障 | 23 秒 | `deploy/bc/PiPlus-Pro-Three-Box-Slalom.botlab.zip` |
+| [小派 Pi Plus Pro · 整圈巡线避障 V2](deploy/v2/PiPlus-Pro-Full-Lap-V2.botlab/) | AMP 巡线 + BC 避障 | 82 秒 | `deploy/v2/PiPlus-Pro-Full-Lap-V2.botlab.zip` |
 
-**从 Git 下载的副本**包含代码、动作清单、部署配置和验证记录。权重、参考动作、机器人资源和完整 ZIP 单独保管。拿到同一版本的离线资源包后，按[恢复说明](docs/reproduction.md#恢复资源)补齐文件。仅检查源码和交接逻辑时可直接运行以下命令。
+已有同版本的私有资源包时，按[恢复说明](docs/reproduction.md#恢复资源)补齐文件。将表中对应的 ZIP 导入 BotLab，点击播放即可，无需安装训练环境。
+
+## 检查源码
+
+仅检查源码和交接逻辑时可直接运行以下命令。
 
 ```bash
 python3 -m venv .venv-test
