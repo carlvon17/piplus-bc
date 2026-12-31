@@ -20,7 +20,10 @@ def validate_bundle(b):
 def actor_from(path, device="cpu"):
     b = torch.load(path, map_location="cpu", weights_only=True)
     validate_bundle(b)
-    cfg = Config(**b["config"])
+    config = dict(b["config"])
+    # Older checkpoints stored the latent loss weight. It has no model parameters.
+    config.pop("align", None)
+    cfg = Config(**config)
     cfg.device = device
     actor = make_actor(cfg)
     actor.load_state_dict(b["actor"], strict=True)

@@ -74,6 +74,8 @@ export BOTLAB_SRC=/path/to/botlab-python/src
 
 ## 复训
 
+当前初训和细化都只优化按关节尺度归一化的动作均方误差。每批 512 条样本通过动作编码器，另 512 条通过视觉编码器，两个编码器和共享解码器一起更新。训练目录的 `config.json` 用 `objective` 字段记录 `action_bc`，`metrics.jsonl` 中的 `loss` 是完整优化目标。
+
 复训使用 [176 条训练动作](../data/motions/manifest.json)。首次运行时自动生成 `outputs/cache/train_feedback.npz`，已有文件时核验并复用。该缓存只参与训练，回放和部署均无需它。初训与细化使用同一种子、768 个仿真环境、5 ms 仿真步长、20 ms 控制周期、每次刷新 924 步和 1,024 的批量。具体学习率、采样混合比例与刷新配置保存在[初训记录](../artifacts/bc/261228/init/config.json)和[细化记录](../artifacts/bc/261228/refine/config.json)。
 
 ```bash
@@ -81,7 +83,7 @@ export BOTLAB_SRC=/path/to/botlab-python/src
 ./reproduce.sh validate outputs/training/261228/refine/actor.pt outputs/retrained.json
 ```
 
-训练在新目录生成 `init/actor.pt` 和 `refine/actor.pt`。再次训练可设置 `PI_RUN_ROOT=outputs/another-run`。原版最终权重为 `artifacts/bc/261228/refine/actor.pt`。GPU 数值差异可能导致复训权重与原件不同。
+训练在新目录生成 `init/actor.pt` 和 `refine/actor.pt`。再次训练可设置 `PI_RUN_ROOT=outputs/another-run`。原版最终权重 `artifacts/bc/261228/refine/actor.pt` 和随附评测记录来自启用隐空间对齐的实验。当前代码可以加载旧权重，继续训练时忽略旧配置中的 `align`。如需复现原训练目标，使用提交 `edd671b` 的代码和同一份资源包。
 
 可运行 `./reproduce.sh feedback` 单独生成或核验教师表。若要指定其他位置，给 `feedback` 和 `train` 设置相同的 `PI_FEEDBACK_TABLE` 路径。
 

@@ -30,7 +30,6 @@ class Config:
     replay_size: int = 1000
     replay_ratio: float = 16
     latent: int = 32
-    align: float = 0.1
     lr: float = 2e-4
     wm_lr: float = 2e-4
     horizon: int = 8
@@ -107,8 +106,9 @@ def make_actor(cfg):
         {"motion": 0.5, "vision": 0.5},
         cfg.latent,
         tuple(cfg.hidden),
-        cfg.align,
-        cfg.history,
+        # Both encoders learn through the shared decoder from action labels alone.
+        latent_bc_weight=0.0,
+        history_length=cfg.history,
     )
     # Start close to the factory pose. No tanh or clamp before the motor mapping.
     with torch.no_grad():

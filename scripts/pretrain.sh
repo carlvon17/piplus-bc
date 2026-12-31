@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce the supervised policy used in the BotLab project.
+# Train both branches with action supervision in both stages.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONPATH="$PWD/src:$PWD/third_party/supervisualmimic/src:$PWD/third_party/mjlab/src"

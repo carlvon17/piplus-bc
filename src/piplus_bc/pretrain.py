@@ -74,14 +74,14 @@ class Imitation:
         action = self.actor(batch)
         err = action - batch["label"]
         loss = (err / self.scale).square().mean() * self.weight
-        bc = self.actor.auxiliary_loss().mean()
-        grad = _optimize_step(self.opts, loss + bc, self.online, 1.0, 0.1)
+        grad = _optimize_step(
+            self.opts, loss, self.online, max_norm=1.0, clip_value=0.1
+        )
         with torch.no_grad():
             torch._foreach_lerp_(self.average, self.online, self.coeff)
             motion, vision = err.abs().chunk(2)
             return {
                 "loss": loss.detach(),
-                "latent": bc.detach(),
                 "grad": grad,
                 "motion_rad": motion.mean(),
                 "vision_rad": vision.mean(),
@@ -125,10 +125,10 @@ def train(args):
     torch.set_float32_matmul_precision("high")
     path = args.run
     path.mkdir(parents=True, exist_ok=False)
-    write_json(
-        path / "config.json",
-        {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
-    )
+    run_config = {
+        k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()
+    }
+    write_json(path / "config.json", {**run_config, "objective": "action_bc"})
     log = (path / "metrics.jsonl").open("w", buffering=1)
     bank = Bank(cfg.device)
     force = Feedback(bank, args.table)
